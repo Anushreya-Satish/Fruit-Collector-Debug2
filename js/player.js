@@ -20,16 +20,18 @@ class Player {
   }
 
   update() {
-    var playerIndex = "players/player" + this.index;
-    database.ref(playerIndex).set({
-      name: this.name,
-      distance: this.distance,
-      score: this.score,
-    });
+    if (this.index !== null) {
+      var playerIndex = "players/player" + this.index;
+      database.ref(playerIndex).set({
+        name: this.name,
+        distance: this.distance,
+        score: this.score,
+      });
+    }
   }
 
   static getPlayerInfo() {
-    var playerInfoRef = database.ref('players');
+    var playerInfoRef = database.ref("players");
     playerInfoRef.on("value", (data) => {
       allPlayers = data.val();
     });
